@@ -1,0 +1,1009 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Aprende Tute, Brisca y Mus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;700;800&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4efe3; --panel:#fffdf6; --panel2:#efe7d3; --ink:#22271f; --muted:#5d6355;
+  --felt:#14532d; --felt2:#0d3b20; --gold:#b8860b; --gold-soft:#f3e2ae; --red:#b3261e;
+  --blue:#1d4e89; --green:#2e7d32; --line:#ddd2b8; --card:#fffef9; --card-ink:#26261f;
+  --shadow:0 10px 30px rgba(34,39,31,.14); --radius:18px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#10150f;--panel:#1a2117;--panel2:#232d1e;--ink:#f0ecdc;--muted:#b9bda9;
+  --felt:#1c5c36;--felt2:#123d24;--gold:#e3b341;--gold-soft:#4a3d16;--red:#ff8a80;
+  --blue:#8ab8ea;--green:#8fd694;--line:#39452f;--card:#f7f2df;--card-ink:#26261f;
+  --shadow:0 10px 30px rgba(0,0,0,.45);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Archivo,system-ui,sans-serif;line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:Spectral,Georgia,serif;line-height:1.15;margin:0}
+p{margin:.55em 0}
+a{color:var(--blue)}
+button{font:inherit;cursor:pointer;min-height:44px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px 64px}
+
+/* Cabecera / mesa */
+.hero{background:radial-gradient(ellipse at 50% -20%,var(--felt) 0,var(--felt2) 70%);color:#f7f2df;
+  border-bottom:6px solid var(--gold);padding:34px 16px 26px;text-align:center}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:800}
+.hero p{max-width:720px;margin:10px auto 0;color:#e6dec4;font-size:1.05rem}
+.hero .suits{font-size:1.3rem;letter-spacing:.6em;margin-bottom:8px;color:var(--gold-soft)}
+.compare{max-width:1060px;margin:18px auto 0;padding:0 16px}
+.compare table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);font-size:.95rem}
+.compare th,.compare td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.compare th{background:var(--panel2);font-family:Spectral,serif;font-size:1.05rem}
+.compare tr:last-child td{border-bottom:none}
+@media(max-width:640px){.compare table{font-size:.82rem}.compare th,.compare td{padding:8px 7px}.compare td:first-child{font-size:.78rem}}
+
+/* Pestañas = tres pantallas */
+.tabs{position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 10px}
+.tabs .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;max-width:1060px;margin:0 auto;padding:0 16px}
+.tab{border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:16px;
+  padding:12px 8px;font-family:Spectral,serif;font-weight:800;font-size:clamp(1.05rem,4vw,1.5rem);transition:transform .15s,background .15s}
+.tab small{display:block;font-family:Archivo,sans-serif;font-weight:600;font-size:.78rem;color:var(--muted);margin-top:2px}
+.tab[aria-selected="true"]{background:var(--felt);color:#f7f2df;border-color:var(--felt)}
+.tab[aria-selected="true"] small{color:#d8e6c8}
+.tab:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+.screen{display:none}
+.screen.active{display:block}
+.screen-head{margin:10px 0 4px}
+.screen-head h2{font-size:clamp(1.9rem,5vw,2.7rem);font-weight:800}
+.screen-head .lede{font-size:1.08rem;color:var(--muted);max-width:760px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.fact b{display:block;font-family:Spectral,serif;font-size:1.25rem}
+.fact span{color:var(--muted);font-size:.88rem}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 22px}
+.toc a{background:var(--panel2);color:var(--ink);text-decoration:none;border-radius:999px;
+  padding:8px 14px;font-size:.9rem;font-weight:600;min-height:36px;display:inline-flex;align-items:center}
+
+section.block{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px;margin:18px 0;box-shadow:var(--shadow)}
+section.block>h3{font-size:1.55rem;margin-bottom:6px}
+section.block h4{margin:18px 0 4px;font-size:1.05rem}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--felt);
+  color:#f7f2df;font-family:Archivo,sans-serif;font-size:.95rem;font-weight:800;vertical-align:-6px;margin-right:8px}
+ul,ol{margin:.4em 0 .8em;padding-left:1.3em}
+li{margin:.3em 0}
+table.data{width:100%;border-collapse:collapse;margin:12px 0;font-size:.97rem}
+table.data th,table.data td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.data th{background:var(--panel2)}
+table.data tr:last-child td{border-bottom:none}
+.callout{border-radius:14px;padding:14px 16px;margin:14px 0;background:var(--gold-soft)}
+.callout strong{font-family:Spectral,serif}
+.warn{background:color-mix(in srgb,var(--red) 12%,var(--panel))}
+.tip{background:color-mix(in srgb,var(--green) 13%,var(--panel))}
+.key{font-weight:800}
+
+/* Cartas */
+.hand{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.playing-card{width:74px;min-height:104px;background:var(--card);color:var(--card-ink);border:1px solid #cfc6a8;
+  border-radius:10px;padding:7px 8px;display:flex;flex-direction:column;justify-content:space-between;
+  box-shadow:0 3px 8px rgba(0,0,0,.18);position:relative}
+.playing-card .rank{font-family:Spectral,serif;font-weight:800;font-size:1.45rem;line-height:1}
+.playing-card .pip{align-self:center;font-size:1.7rem;line-height:1}
+.playing-card .suit{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;text-align:right}
+.playing-card.oros{color:#9a6b00}.playing-card.copas{color:#b3261e}
+.playing-card.espadas{color:#1d4e89}.playing-card.bastos{color:#2e7d32}
+.playing-card.win{outline:3px solid var(--gold);outline-offset:2px}
+.playing-card.dim{opacity:.55}
+.playing-card .badge{position:absolute;top:-10px;right:-6px;background:var(--gold);color:#241a00;
+  font-size:.68rem;font-weight:800;border-radius:999px;padding:2px 8px}
+.trick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.player{background:var(--panel2);border-radius:14px;padding:12px}
+.player .who{font-weight:800;font-size:.9rem;margin-bottom:8px}
+.player .hand{margin:0}
+.example{background:color-mix(in srgb,var(--felt) 9%,var(--panel));border:1px dashed var(--felt);
+  border-radius:14px;padding:16px;margin:16px 0}
+.example>h4{margin-top:0;font-family:Spectral,serif;font-size:1.15rem}
+.verdict{font-weight:700}
+.steps li{margin:.55em 0}
+.say{background:var(--panel2);border-radius:12px;padding:12px 16px;margin:12px 0;font-size:1rem}
+.say p{margin:.35em 0}
+.say b{color:var(--felt)}
+@media(prefers-color-scheme:dark){.say b{color:var(--green)}}
+
+/* FAQ y quiz */
+details{border:1px solid var(--line);border-radius:12px;padding:4px 16px;margin:10px 0;background:var(--panel)}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+details p{margin-top:0}
+.quiz-q{border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.quiz-q p.q{font-weight:700;margin-top:0}
+.quiz-opts{display:flex;flex-wrap:wrap;gap:8px}
+.quiz-opts button{border:2px solid var(--line);background:var(--panel2);color:var(--ink);
+  border-radius:999px;padding:8px 16px;font-weight:600}
+.quiz-opts button.right{background:var(--felt);color:#f7f2df;border-color:var(--felt)}
+.quiz-opts button.wrong{background:var(--red);color:#fff;border-color:var(--red)}
+.feedback{min-height:1.4em;font-weight:600;margin-bottom:0}
+footer{color:var(--muted);text-align:center;font-size:.9rem;padding:10px 16px 0}
+@media(max-width:560px){
+  section.block{padding:17px 15px}
+  .playing-card{width:64px;min-height:92px}
+  .trick{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="suits" aria-hidden="true">● ♥ ⚔ ♣</div>
+  <h1>Tute, Brisca y Mus</h1>
+  <p>Los tres grandes juegos de la baraja española, explicados desde cero: reglas completas,
+     ejemplos jugada a jugada y respuesta a las dudas que surgen en la primera partida.</p>
+</header>
+
+<div class="compare">
+  <table>
+    <tr><th></th><th>Tute</th><th>Brisca</th><th>Mus</th></tr>
+    <tr><td><b>La idea</b></td><td>Ganar bazas y cantar parejas de rey y caballo</td>
+        <td>Ganar bazas con total libertad</td><td>Apostar sobre quién tiene la mejor mano</td></tr>
+    <tr><td><b>Jugadores</b></td><td>4, por parejas</td><td>2 o 4 por parejas</td><td>4, por parejas</td></tr>
+    <tr><td><b>Cartas en mano</b></td><td>10, sin robar</td><td>3, robando tras cada baza</td><td>4, con descarte previo</td></tr>
+    <tr><td><b>¿Hay que seguir el palo?</b></td><td>Sí, y montar si puedes</td><td>No, nunca</td><td>No hay bazas</td></tr>
+    <tr><td><b>Meta</b></td><td>Más tantos que el rival</td><td>61 de 120 puntos</td><td>40 tantos</td></tr>
+  </table>
+</div>
+
+<nav class="tabs" aria-label="Elige un juego">
+  <div class="row" role="tablist">
+    <button class="tab" role="tab" id="tab-tute" aria-controls="screen-tute" aria-selected="true" data-screen="tute">Tute<small>bazas y cantes</small></button>
+    <button class="tab" role="tab" id="tab-brisca" aria-controls="screen-brisca" aria-selected="false" data-screen="brisca">Brisca<small>la más sencilla</small></button>
+    <button class="tab" role="tab" id="tab-mus" aria-controls="screen-mus" aria-selected="false" data-screen="mus">Mus<small>envites y faroles</small></button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ============================ TUTE ============================ -->
+<article class="screen active" id="screen-tute" role="tabpanel" aria-labelledby="tab-tute">
+  <div class="screen-head">
+    <h2>El Tute</h2>
+    <p class="lede">Un juego de bazas por parejas donde no tiras lo que quieres: estás obligado a
+      seguir el palo y a ganar la baza si puedes. A eso se suman los <b>cantes</b> (rey y caballo
+      del mismo palo), que pueden darte 20 o 40 tantos de golpe.</p>
+  </div>
+  <div class="facts">
+    <div class="fact"><b>4 jugadores</b><span>2 parejas, compañero enfrente</span></div>
+    <div class="fact"><b>10 cartas</b><span>se reparten todas, no se roba</span></div>
+    <div class="fact"><b>130 tantos</b><span>120 en cartas + 10 de últimas</span></div>
+    <div class="fact"><b>Hay triunfo</b><span>un palo que gana a los demás</span></div>
+  </div>
+  <div class="toc">
+    <a href="#tute-cartas">Las cartas</a><a href="#tute-reparto">Reparto</a>
+    <a href="#tute-baza">Cómo se juega una baza</a><a href="#tute-cantes">Cantes</a>
+    <a href="#tute-puntos">Puntuación</a><a href="#tute-estrategia">Estrategia</a>
+    <a href="#tute-dudas">Dudas frecuentes</a><a href="#tute-quiz">Practica</a>
+  </div>
+
+  <section class="block" id="tute-cartas">
+    <h3><span class="num">1</span>La baraja y el valor de las cartas</h3>
+    <p>Se usa la <b>baraja española de 40 cartas</b>: oros, copas, espadas y bastos, cada palo con
+      as, 2, 3, 4, 5, 6, 7, sota (10), caballo (11) y rey (12). No hay ochos ni nueves.</p>
+    <p>Lo primero que hay que memorizar es el <b>orden de fuerza</b>, que no es el numérico:
+      el <span class="key">tres gana al rey</span> y solo pierde contra el as.</p>
+    <table class="data">
+      <tr><th>Orden (de mayor a menor)</th><th>Tantos que vale al contarla</th></tr>
+      <tr><td><b>As</b></td><td>11</td></tr>
+      <tr><td><b>Tres</b></td><td>10</td></tr>
+      <tr><td><b>Rey</b></td><td>4</td></tr>
+      <tr><td><b>Caballo</b></td><td>3</td></tr>
+      <tr><td><b>Sota</b></td><td>2</td></tr>
+      <tr><td>7, 6, 5, 4, 2 (en ese orden)</td><td>0 — son las «cartas blancas»</td></tr>
+    </table>
+    <p>Cada palo suma 30 tantos (11+10+4+3+2) y la baraja entera, <b>120</b>. Fíjate en lo que
+      significa: el as y el tres son 21 de los 30 tantos de cada palo. Casi todo el juego consiste
+      en llevarse los ases y los treses, o en no regalárselos al rival.</p>
+    <div class="hand" aria-label="Ejemplo de cartas fuertes">
+      <div class="playing-card oros"><span class="rank">1</span><span class="pip">●</span><span class="suit">Oros · 11</span></div>
+      <div class="playing-card copas"><span class="rank">3</span><span class="pip">♥</span><span class="suit">Copas · 10</span></div>
+      <div class="playing-card espadas"><span class="rank">12</span><span class="pip">⚔</span><span class="suit">Espadas · 4</span></div>
+      <div class="playing-card bastos"><span class="rank">11</span><span class="pip">♣</span><span class="suit">Bastos · 3</span></div>
+      <div class="playing-card oros dim"><span class="rank">7</span><span class="pip">●</span><span class="suit">Oros · 0</span></div>
+    </div>
+  </section>
+
+  <section class="block" id="tute-reparto">
+    <h3><span class="num">2</span>Reparto, triunfo y quién sale</h3>
+    <ol class="steps">
+      <li>Se baraja y el jugador de la izquierda de quien reparte <b>corta</b>.</li>
+      <li>Se reparten <b>10 cartas a cada uno</b>, de una en una y en sentido contrario a las
+        agujas del reloj (hacia la derecha), empezando por el jugador de la derecha del que reparte:
+        ese jugador es <b>«la mano»</b>.</li>
+      <li>La <b>última carta</b>, que cae en quien reparte, se enseña a todos antes de guardarla:
+        su palo es el <b>triunfo</b> (se dice que ese palo «pinta») durante toda la mano.
+        Quien reparte se queda esa carta y la juega como una más.</li>
+      <li><b>Sale la mano</b> (el de la derecha del repartidor) tirando la carta que quiera.
+        En las siguientes manos, el reparto pasa al jugador de la derecha.</li>
+    </ol>
+    <div class="callout"><strong>¿Qué es el triunfo?</strong> Cualquier carta del palo de triunfo
+      gana a cualquier carta de otro palo, por pequeña que sea: el 2 de triunfo se lleva el as de
+      otro palo. Entre dos triunfos, gana el de mayor fuerza (as &gt; tres &gt; rey &gt; …).</div>
+  </section>
+
+  <section class="block" id="tute-baza">
+    <h3><span class="num">3</span>Cómo se juega una baza: asistir, montar, fallar y pisar</h3>
+    <p>Una <b>baza</b> es la ronda en la que cada jugador echa una carta; quien echa la mejor se
+      lleva las cuatro y sale a la siguiente. Quien sale tira lo que quiere, pero los demás tienen
+      <b>obligaciones</b>, en este orden:</p>
+    <ol class="steps">
+      <li><b>Asistir.</b> Si tienes cartas del palo que ha salido, tienes que echar una de ese palo.</li>
+      <li><b>Montar.</b> Si asistes y nadie ha echado triunfo todavía, tienes que echar una carta
+        <b>más alta que la que va ganando</b>, si la tienes. Esto vale aunque la baza la vaya
+        ganando tu compañero: en el tute no puedes «dejarle» la baza si puedes montarla.
+        Si ya alguien ha fallado (ha echado triunfo), basta con asistir con cualquier carta del palo.</li>
+      <li><b>Fallar.</b> Si no tienes del palo de salida, tienes que echar un <b>triunfo</b>.</li>
+      <li><b>Pisar.</b> Si ya hay un triunfo en la mesa y fallas, tienes que echar un triunfo
+        <b>más alto</b> que el que va ganando, si lo tienes.</li>
+      <li>Si no tienes ni del palo ni triunfo (o tu triunfo no pisa), echas <b>la carta que quieras</b>:
+        es el momento de deshacerte de una carta blanca sin valor.</li>
+    </ol>
+    <p>Gana la baza el <b>triunfo más alto</b> que se haya echado; si no hay ninguno, la carta más
+      alta del palo de salida. Las cartas de otros palos que no son triunfo nunca ganan, aunque sean ases.</p>
+    <div class="warn callout"><strong>El renuncio.</strong> No cumplir una obligación pudiendo
+      cumplirla (por ejemplo, guardar un triunfo teniendo que fallar) es la falta más seria del tute.
+      Si se descubre, la pareja infractora suele perder la mano. Ante la duda, pregunta antes de tirar.</div>
+
+    <div class="example">
+      <h4>Ejemplo 1 · Asistir y montar (triunfo: bastos)</h4>
+      <div class="trick">
+        <div class="player"><div class="who">Sale Ana</div><div class="hand">
+          <div class="playing-card copas"><span class="rank">11</span><span class="pip">♥</span><span class="suit">Copas</span></div></div></div>
+        <div class="player"><div class="who">Bea (rival)</div><div class="hand">
+          <div class="playing-card copas win"><span class="badge">gana</span><span class="rank">12</span><span class="pip">♥</span><span class="suit">Copas</span></div></div></div>
+        <div class="player"><div class="who">Carlos (pareja de Ana)</div><div class="hand">
+          <div class="playing-card copas dim"><span class="rank">5</span><span class="pip">♥</span><span class="suit">Copas</span></div></div></div>
+        <div class="player"><div class="who">Dani (rival)</div><div class="hand">
+          <div class="playing-card copas dim"><span class="rank">7</span><span class="pip">♥</span><span class="suit">Copas</span></div></div></div>
+      </div>
+      <p>Ana sale de caballo de copas. Bea tiene copas: debe asistir, y como tiene el rey, debe
+        <b>montar</b> con él (no puede guardar el rey y tirar un 5). Carlos solo tiene el 5 de copas:
+        asiste, pero no puede montar. Dani tiene el 7: tampoco supera al rey. <span class="verdict">La
+        baza es de Bea</span>, que se lleva 3+4 = 7 tantos y sale a la siguiente.</p>
+    </div>
+
+    <div class="example">
+      <h4>Ejemplo 2 · Fallar y pisar (triunfo: bastos)</h4>
+      <div class="trick">
+        <div class="player"><div class="who">Sale Ana</div><div class="hand">
+          <div class="playing-card oros"><span class="rank">1</span><span class="pip">●</span><span class="suit">Oros</span></div></div></div>
+        <div class="player"><div class="who">Bea (rival)</div><div class="hand">
+          <div class="playing-card bastos"><span class="rank">4</span><span class="pip">♣</span><span class="suit">Bastos · triunfo</span></div></div></div>
+        <div class="player"><div class="who">Carlos (pareja de Ana)</div><div class="hand">
+          <div class="playing-card bastos win"><span class="badge">gana</span><span class="rank">10</span><span class="pip">♣</span><span class="suit">Bastos · triunfo</span></div></div></div>
+        <div class="player"><div class="who">Dani (rival)</div><div class="hand">
+          <div class="playing-card oros dim"><span class="rank">6</span><span class="pip">●</span><span class="suit">Oros</span></div></div></div>
+      </div>
+      <p>Ana sale del as de oros (11 tantos). Bea no tiene oros: está obligada a <b>fallar</b> con un
+        triunfo, y echa el 4 de bastos, que de momento gana la baza. Carlos tampoco tiene oros y
+        tiene triunfos: debe <b>pisar</b> el 4 con un triunfo mayor; echa la sota de bastos.
+        Dani sí tiene oros, así que asiste con el 6 (ya no importa que no monte: la baza la manda un triunfo).
+        <span class="verdict">Carlos se lleva la baza</span>: 11 + 0 + 2 + 0 = 13 tantos para su pareja.
+        Fíjate en la lección: salir de un as cuando un rival puede fallar es regalar 11 tantos.</p>
+    </div>
+  </section>
+
+  <section class="block" id="tute-cantes">
+    <h3><span class="num">4</span>Los cantes: las veinte, las cuarenta y el tute</h3>
+    <p>Si tienes el <b>rey y el caballo del mismo palo</b> en la mano, puedes <b>cantarlos</b>:</p>
+    <table class="data">
+      <tr><th>Cante</th><th>Cartas</th><th>Tantos</th></tr>
+      <tr><td><b>Las veinte</b></td><td>Rey y caballo de un palo que no es triunfo</td><td>20</td></tr>
+      <tr><td><b>Las cuarenta</b></td><td>Rey y caballo del palo de triunfo</td><td>40</td></tr>
+      <tr><td><b>Tute</b></td><td>Los cuatro reyes o los cuatro caballos</td><td>Ganas la mano en el acto</td></tr>
+    </table>
+    <h4>Cuándo y cómo se canta</h4>
+    <ul>
+      <li>Solo se canta <b>justo después de que tu pareja gane una baza</b> (la ganes tú o tu compañero)
+        y antes de salir a la siguiente. Se enseñan las dos cartas y se dice «las veinte en copas» o
+        «las cuarenta».</li>
+      <li>Se canta <b>un cante por baza ganada</b>. Si tienes las cuarenta y unas veinte, primero
+        van las cuarenta; las veinte tendrás que cantarlas tras ganar otra baza.</li>
+      <li>Si juegas el rey o el caballo antes de cantarlos, el cante se pierde. Y si tu pareja no
+        gana ninguna baza mientras los tienes, no puedes cantar.</li>
+      <li>Cantar no gasta las cartas: sigues teniéndolas y las jugarás cuando toque; además, al
+        contar las bazas, el rey vale sus 4 tantos y el caballo sus 3, como siempre.</li>
+      <li>El <b>tute</b> (cuatro reyes o cuatro caballos) se canta al ganar una baza, sin haber
+        cantado antes otra cosa, y termina la mano inmediatamente a tu favor.</li>
+    </ul>
+    <div class="example">
+      <h4>Ejemplo 3 · Cantar las cuarenta (triunfo: espadas)</h4>
+      <div class="hand">
+        <div class="playing-card espadas"><span class="rank">12</span><span class="pip">⚔</span><span class="suit">Espadas</span></div>
+        <div class="playing-card espadas"><span class="rank">11</span><span class="pip">⚔</span><span class="suit">Espadas</span></div>
+        <div class="playing-card copas"><span class="rank">12</span><span class="pip">♥</span><span class="suit">Copas</span></div>
+        <div class="playing-card copas"><span class="rank">11</span><span class="pip">♥</span><span class="suit">Copas</span></div>
+      </div>
+      <p>Tienes rey y caballo de espadas (triunfo) y rey y caballo de copas. Tu compañero gana una baza:
+        cantas <b>«las cuarenta»</b> enseñando las de espadas. Si más adelante tu pareja gana otra baza
+        y aún conservas las de copas, cantas <b>«las veinte en copas»</b>. Total de cantes: 60 tantos,
+        casi media mano, sin haber ganado bazas con esas cartas.</p>
+    </div>
+  </section>
+
+  <section class="block" id="tute-puntos">
+    <h3><span class="num">5</span>Final de la mano y puntuación</h3>
+    <p>Se juegan las 10 bazas. Quien gana la <b>última baza</b> suma <b>las diez de últimas</b>
+      (10 tantos extra). Después, cada pareja cuenta:</p>
+    <p style="text-align:center;font-size:1.1rem"><b>tantos de sus bazas + cantes + diez de últimas (si las ganó)</b></p>
+    <p>Gana la mano la pareja con más tantos. En caso de empate, gana quien se llevó las diez de últimas.
+      Lo habitual es apuntarse <b>un juego</b> por mano ganada, o <b>dos juegos</b> si se superan los
+      100 tantos, y ganar la partida quien llegue antes a <b>cuatro juegos</b> (acordadlo antes de
+      empezar: cada casa tiene su costumbre).</p>
+    <div class="example">
+      <h4>Ejemplo 4 · Recuento completo</h4>
+      <table class="data">
+        <tr><th></th><th>Ana y Carlos</th><th>Bea y Dani</th></tr>
+        <tr><td>Tantos en las bazas</td><td>74</td><td>46</td></tr>
+        <tr><td>Cantes</td><td>20 (las veinte en copas)</td><td>—</td></tr>
+        <tr><td>Diez de últimas</td><td>10</td><td>—</td></tr>
+        <tr><td><b>Total</b></td><td><b>104</b></td><td><b>46</b></td></tr>
+      </table>
+      <p>Comprueba que las bazas suman 120 entre las dos parejas (74+46). Ana y Carlos pasan de 100,
+        así que se apuntan <b>dos juegos</b> de una vez.</p>
+    </div>
+  </section>
+
+  <section class="block" id="tute-estrategia">
+    <h3><span class="num">6</span>Estrategia básica y variantes</h3>
+    <ul>
+      <li><b>Carga a tu compañero.</b> Si la baza ya la gana tu pareja y no puedes montar, echa
+        tantos (un tres, un rey) para que se los lleve él, en vez de una carta blanca.</li>
+      <li><b>No regales ases.</b> Salir de un as o un tres cuando un rival puede fallar es entregar
+        10 u 11 tantos. Antes, «arrastra» triunfos saliendo de triunfo para dejar a los rivales sin ellos.</li>
+      <li><b>Cuenta los triunfos y los ases</b> que han salido: saber si queda el as de triunfo cambia
+        todas las decisiones del final.</li>
+      <li><b>Guarda un triunfo para las últimas.</b> Las diez de últimas valen como un tres: la última
+        baza merece pelearse.</li>
+      <li><b>Protege tu cante.</b> Si tienes rey y caballo, evita que te obliguen a jugar uno antes de
+        cantar; y si el cante es de triunfo, no gastes esos triunfos a la ligera.</li>
+    </ul>
+    <h4>Otras formas de jugarlo</h4>
+    <ul>
+      <li><b>Tute a dos (habanero):</b> 8 cartas cada uno, la siguiente boca arriba marca el triunfo y
+        el resto forma el monte. Tras cada baza se roba una carta (primero quien ganó). Mientras hay
+        monte no hay obligaciones; cuando se acaba, las últimas 8 bazas se juegan con todas las reglas.
+        Se puede cambiar el 7 de triunfo por la carta que pinta si esta es alta (o el 2 si es baja).
+        Se suele jugar a 101 tantos acumulando manos.</li>
+      <li><b>Tute cabrón:</b> tres o cuatro jugadores, cada uno para sí, sin parejas.</li>
+      <li><b>Tute subastado:</b> se puja por elegir el triunfo y por los tantos que se compromete uno a hacer.</li>
+    </ul>
+  </section>
+
+  <section class="block" id="tute-dudas">
+    <h3><span class="num">7</span>Dudas frecuentes</h3>
+    <details><summary>¿El tres de verdad gana al rey?</summary>
+      <p>Sí. El orden es as, tres, rey, caballo, sota y luego 7, 6, 5, 4, 2. Es la primera cosa que
+        hay que interiorizar en tute y brisca.</p></details>
+    <details><summary>La baza la va ganando mi compañero. ¿Puedo tirar una carta pequeña del palo?</summary>
+      <p>No, si puedes montar. La obligación de montar vale también sobre tu compañero. Solo si no
+        tienes carta que supere la que va ganando puedes asistir con cualquiera.</p></details>
+    <details><summary>Ya han fallado con un triunfo y yo tengo del palo de salida. ¿Tengo que montar?</summary>
+      <p>No. Una vez que hay un triunfo en la mesa, la baza ya no la gana el palo de salida: basta con
+        asistir con cualquier carta de ese palo (mejor una blanca, para no regalar tantos).</p></details>
+    <details><summary>No tengo del palo ni triunfo. ¿Qué tiro?</summary>
+      <p>Lo que quieras. Lo sensato es deshacerte de una carta blanca (7, 6, 5, 4 o 2) de un palo que
+        no te interese, nunca de un as o un tres, que serían tantos regalados.</p></details>
+    <details><summary>¿Puedo cantar las veinte sin haber ganado ninguna baza?</summary>
+      <p>No. El cante exige que tu pareja acabe de ganar una baza. Si pierdes el rey o el caballo antes,
+        el cante desaparece.</p></details>
+    <details><summary>¿Qué pasa si empatamos a tantos?</summary>
+      <p>Gana la mano quien se llevó las diez de últimas. Por eso el total sin cantes es 130, un número
+        impar: sin cantes nunca puede haber empate.</p></details>
+  </section>
+
+  <section class="block" id="tute-quiz">
+    <h3><span class="num">8</span>Practica: ¿qué harías tú?</h3>
+    <div class="quiz-q">
+      <p class="q">Triunfo: oros. Sale el rival de caballo de copas y tu compañero monta con el rey de copas.
+        Tú tienes el 3 de copas y el 6 de copas. ¿Qué debes echar?</p>
+      <div class="quiz-opts">
+        <button data-ok="1">El 3 de copas</button><button>El 6 de copas</button><button>Un triunfo</button>
+      </div>
+      <p class="feedback" aria-live="polite"></p>
+      <p class="why" hidden>Debes asistir y montar: el 3 supera al rey, aunque la baza la gane tu compañero.
+        Duele, pero es la regla; y esos 10 tantos se los lleva tu pareja si nadie falla.</p>
+    </div>
+    <div class="quiz-q">
+      <p class="q">Triunfo: bastos. Sale un as de espadas, el siguiente falla con el 5 de bastos.
+        Tú no tienes espadas y tienes el 2 y el caballo de bastos. ¿Qué debes echar?</p>
+      <div class="quiz-opts">
+        <button>El 2 de bastos</button><button data-ok="1">El caballo de bastos</button><button>Cualquier carta</button>
+      </div>
+      <p class="feedback" aria-live="polite"></p>
+      <p class="why" hidden>Sin espadas debes fallar, y como ya hay un triunfo (el 5), debes pisarlo con uno
+        mayor: el caballo. El 2 no pisa al 5, así que no vale.</p>
+    </div>
+    <div class="quiz-q">
+      <p class="q">Tu pareja gana una baza y tienes rey y caballo de triunfo y también rey y caballo de copas.
+        ¿Qué cantas?</p>
+      <div class="quiz-opts">
+        <button>Las veinte en copas</button><button data-ok="1">Las cuarenta</button><button>Las dos a la vez</button>
+      </div>
+      <p class="feedback" aria-live="polite"></p>
+      <p class="why" hidden>Un cante por baza ganada, y las cuarenta van primero. Las veinte en copas
+        esperarían a que tu pareja gane otra baza.</p>
+    </div>
+  </section>
+</article>
+
+<!-- ============================ BRISCA ============================ -->
+<article class="screen" id="screen-brisca" role="tabpanel" aria-labelledby="tab-brisca">
+  <div class="screen-head">
+    <h2>La Brisca</h2>
+    <p class="lede">La prima sencilla del tute y el juego con el que casi todo el mundo aprende la
+      baraja española: tres cartas en la mano, un triunfo a la vista y <b>libertad total</b> para
+      tirar la carta que quieras. Gana quien capture más de la mitad de los puntos.</p>
+  </div>
+  <div class="facts">
+    <div class="fact"><b>2 o 4 jugadores</b><span>mano a mano o por parejas</span></div>
+    <div class="fact"><b>3 cartas</b><span>y se roba tras cada baza</span></div>
+    <div class="fact"><b>120 puntos</b><span>con 61 ganas la mano</span></div>
+    <div class="fact"><b>Sin obligaciones</b><span>nunca hay que seguir el palo</span></div>
+  </div>
+  <div class="toc">
+    <a href="#brisca-cartas">Las cartas</a><a href="#brisca-reparto">Reparto y triunfo</a>
+    <a href="#brisca-baza">Cómo se juega</a><a href="#brisca-cambio">El cambio del siete</a>
+    <a href="#brisca-puntos">Puntuación</a><a href="#brisca-estrategia">Estrategia</a>
+    <a href="#brisca-dudas">Dudas frecuentes</a><a href="#brisca-quiz">Practica</a>
+  </div>
+
+  <section class="block" id="brisca-cartas">
+    <h3><span class="num">1</span>La baraja y el valor de las cartas</h3>
+    <p>La misma baraja española de <b>40 cartas</b> y los mismos valores que en el tute. Si ya has
+      leído la pantalla del tute, esto te suena; si empiezas por aquí, memoriza esta tabla:</p>
+    <table class="data">
+      <tr><th>Orden de fuerza (de mayor a menor)</th><th>Puntos</th></tr>
+      <tr><td><b>As</b></td><td>11</td></tr>
+      <tr><td><b>Tres</b> (gana al rey)</td><td>10</td></tr>
+      <tr><td><b>Rey</b></td><td>4</td></tr>
+      <tr><td><b>Caballo</b></td><td>3</td></tr>
+      <tr><td><b>Sota</b></td><td>2</td></tr>
+      <tr><td>7, 6, 5, 4, 2 (en ese orden)</td><td>0</td></tr>
+    </table>
+    <p>Hay 30 puntos por palo y <b>120 en total</b>. Como el as y el tres suman 21 de cada 30, la
+      brisca va de capturar ases y treses… y de no entregar los tuyos.</p>
+  </section>
+
+  <section class="block" id="brisca-reparto">
+    <h3><span class="num">2</span>Reparto y la carta de triunfo</h3>
+    <ol class="steps">
+      <li>Se reparten <b>3 cartas a cada jugador</b>, de una en una, empezando por el de la derecha
+        de quien reparte. Ese jugador es «la mano» y sale a la primera baza.</li>
+      <li>La siguiente carta se pone <b>boca arriba</b>, medio asomando bajo el mazo: es «la que pinta»
+        y su palo es el <b>triunfo</b> de toda la mano. Se queda a la vista hasta el final del robo.</li>
+      <li>El resto forma el <b>mazo de robo</b>, boca abajo sobre la carta de triunfo.</li>
+    </ol>
+    <div class="callout"><strong>El triunfo, otra vez:</strong> cualquier carta del palo de triunfo
+      gana a cualquier carta de otro palo. El 2 de triunfo se lleva el as de copas si copas no pinta.</div>
+  </section>
+
+  <section class="block" id="brisca-baza">
+    <h3><span class="num">3</span>Cómo se juega una baza (y cómo se roba)</h3>
+    <ol class="steps">
+      <li>Quien sale tira <b>la carta que quiera</b>. Los demás, por turno hacia la derecha, tiran
+        también <b>la que quieran</b>: en la brisca <b>nunca</b> hay obligación de seguir el palo,
+        ni de montar, ni de fallar. Esa es la gran diferencia con el tute.</li>
+      <li>Gana la baza el <b>triunfo más alto</b> echado; si nadie echa triunfo, la carta más alta
+        <b>del palo de salida</b>. Una carta alta de otro palo que no sea triunfo no gana nada.</li>
+      <li>Quien gana la baza se lleva las cartas a su montón, <b>roba primero</b> una carta del mazo
+        y luego roban los demás por orden, hasta volver a tener 3 cartas. Y sale a la siguiente baza.</li>
+      <li>Cuando el mazo se acaba, la última carta que se roba es la de triunfo que estaba boca arriba:
+        se la lleva quien <b>pierde</b> la última baza con robo (el ganador roba la última carta del
+        mazo y el perdedor se queda la que pintaba). Después se juegan las últimas 3 bazas sin robar,
+        ya conociendo todas las cartas que quedan.</li>
+    </ol>
+
+    <div class="example">
+      <h4>Ejemplo 1 · Quién gana la baza (triunfo: bastos, mano a mano)</h4>
+      <div class="trick">
+        <div class="player"><div class="who">Sale Ana</div><div class="hand">
+          <div class="playing-card copas"><span class="rank">12</span><span class="pip">♥</span><span class="suit">Copas</span></div></div></div>
+        <div class="player"><div class="who">Bea responde</div><div class="hand">
+          <div class="playing-card espadas dim"><span class="rank">3</span><span class="pip">⚔</span><span class="suit">Espadas</span></div></div></div>
+      </div>
+      <p>Bea echa el 3 de espadas, una carta «grande»… pero espadas no es el palo de salida ni el
+        triunfo, así que <span class="verdict">gana Ana con su rey de copas</span> y se lleva también
+        los 10 puntos del tres. Moraleja: echar puntos en una baza que no puedes ganar es regalarlos.</p>
+      <div class="trick">
+        <div class="player"><div class="who">Sale Ana</div><div class="hand">
+          <div class="playing-card copas"><span class="rank">1</span><span class="pip">♥</span><span class="suit">Copas</span></div></div></div>
+        <div class="player"><div class="who">Bea responde</div><div class="hand">
+          <div class="playing-card bastos win"><span class="badge">gana</span><span class="rank">2</span><span class="pip">♣</span><span class="suit">Bastos · triunfo</span></div></div></div>
+      </div>
+      <p>Ahora Bea falla con el 2 de bastos, el triunfo más pequeño. Aun así,
+        <span class="verdict">gana Bea</span> y se lleva los 11 puntos del as. Por eso los triunfos,
+        incluso los bajos, se guardan para cazar ases y treses.</p>
+    </div>
+
+    <div class="example">
+      <h4>Ejemplo 2 · Tres bazas seguidas (triunfo: oros, mano a mano)</h4>
+      <p><b>Baza 1.</b> Ana sale del 6 de copas (carta blanca, para «probar»). Bea echa el 4 de espadas,
+        otra blanca: prefiere perder una baza sin puntos antes que gastar un triunfo.
+        Gana Ana (6 de copas manda sobre un palo distinto), se lleva 0 puntos, roba primero y vuelve a salir.</p>
+      <p><b>Baza 2.</b> Ana sale del rey de espadas (4 puntos). Bea tiene el 3 de espadas: lo echa,
+        monta al rey y se lleva 4+10 = 14 puntos. Roba primero y sale ella.</p>
+      <p><b>Baza 3.</b> Bea sale del as de bastos (11 puntos), segura porque… no: Ana falla con el
+        7 de oros, triunfo, y se lleva los 11 puntos. Bea ha aprendido la lección del ejemplo 1:
+        un as sin protección es un caramelo para el triunfo rival.</p>
+    </div>
+  </section>
+
+  <section class="block" id="brisca-cambio">
+    <h3><span class="num">4</span>El cambio del siete (y del dos)</h3>
+    <p>La carta de triunfo que está boca arriba se puede «robar» antes de tiempo:</p>
+    <ul>
+      <li>Si la que pinta es un <b>as, un tres o una figura</b> (rey, caballo o sota), quien tenga el
+        <b>7 de triunfo</b> puede cambiarlo por ella: deja su 7 boca arriba bajo el mazo y se queda
+        la carta buena.</li>
+      <li>Si la que pinta es una carta baja (<b>4, 5, 6 o 7</b>), el cambio se hace con el
+        <b>2 de triunfo</b>.</li>
+      <li>Para cambiar hay que haber <b>ganado ya alguna baza</b>, hacerlo en tu turno antes de robar,
+        y no se puede hacer tras la penúltima baza de robo.</li>
+    </ul>
+    <p>Ejemplo: pinta el as de oros y tú tienes el 7 de oros. En cuanto ganes una baza, cambias tu 7
+      por el as: pasas de una carta blanca a la carta más fuerte del juego, con 11 puntos. Hazlo en
+      cuanto puedas, antes de que el rival se dé cuenta de que lo tienes… aunque el cambio se ve,
+      y a partir de ahí todos saben que el as de triunfo está en tu mano.</p>
+  </section>
+
+  <section class="block" id="brisca-puntos">
+    <h3><span class="num">5</span>Final de la mano y puntuación</h3>
+    <p>Cuando se acaban las cartas, cada jugador (o pareja) suma los puntos de las cartas de sus bazas.
+      En la brisca clásica <b>no hay cantes ni diez de últimas</b>: solo cuentan las cartas.</p>
+    <ul>
+      <li><b>61 puntos o más:</b> ganas la mano.</li>
+      <li><b>60 a 60:</b> empate; nadie se apunta la mano (o se repite, según la casa).</li>
+      <li>Lo habitual es jugar la partida a ganar <b>dos o tres manos</b>; acordadlo antes.</li>
+    </ul>
+    <div class="callout tip"><strong>Variante de algunas casas:</strong> hay mesas que añaden
+      «las diez de últimas» como en el tute. Si jugáis así, el total es 130 y hacen falta 66 para
+      ganar. Pregunta antes de la primera mano y te ahorrarás una discusión.</div>
+    <div class="example">
+      <h4>Ejemplo 3 · Contar rápido</h4>
+      <p>En tu montón hay: 3 ases (33), 2 treses (20), 1 rey (4) y 2 sotas (4), además de cartas blancas.
+        Total: 33+20+4+4 = <b>61</b>. Justo lo necesario: ganas la mano por un punto. Truco para contar:
+        agrupa ases y treses primero, que es donde está el dinero.</p>
+    </div>
+  </section>
+
+  <section class="block" id="brisca-estrategia">
+    <h3><span class="num">6</span>Estrategia básica</h3>
+    <ul>
+      <li><b>No regales puntos.</b> Si no puedes ganar la baza, echa una carta blanca. Echar un rey
+        «porque total lo pierdo» es darle 4 puntos al rival.</li>
+      <li><b>Falla con el triunfo más bajo que baste.</b> Para cazar un as sirve igual el 2 que el rey
+        de triunfo; guarda los triunfos altos para el final.</li>
+      <li><b>Carga a tu compañero</b> (por parejas): si la baza ya la gana él y eres el último en
+        hablar, echa un tres o un rey para que se lo lleve vuestra pareja.</li>
+      <li><b>Sal de cartas blancas</b> cuando no quieras arriesgar: obligas al rival a gastar algo
+        para llevarse una baza sin puntos.</li>
+      <li><b>Cuenta los puntos que han salido.</b> Si ya han aparecido 100, los 20 que quedan deciden;
+        y recuerda qué triunfos altos siguen vivos en las últimas bazas, cuando ya no se roba y
+        puedes deducir la mano rival.</li>
+      <li><b>Por parejas, las señas</b> (guiñar un ojo si tienes el as de triunfo, etc.) son tradición
+        en muchos sitios, pero solo valen si toda la mesa las acepta antes de jugar. Sin acuerdo, es trampa.</li>
+    </ul>
+    <h4>Variantes según el número de jugadores</h4>
+    <ul>
+      <li><b>A tres:</b> cada uno para sí; se retira un 2 de la baraja (39 cartas) o los cuatro doses
+        (36) para que las cartas salgan a partes iguales.</li>
+      <li><b>A cuatro todos contra todos:</b> sin parejas, gana quien más puntos capture.</li>
+    </ul>
+  </section>
+
+  <section class="block" id="brisca-dudas">
+    <h3><span class="num">7</span>Dudas frecuentes</h3>
+    <details><summary>¿Estoy obligado a echar del palo que ha salido?</summary>
+      <p>Nunca. En la brisca puedes echar cualquier carta en cualquier momento, aunque tengas del palo
+        de salida. Si vienes del tute, es lo que más cuesta desaprender.</p></details>
+    <details><summary>Ha salido un rey de copas y echo el as de espadas. ¿Gano?</summary>
+      <p>No, salvo que espadas sea el triunfo. Sin triunfos en la mesa gana la carta más alta del palo
+        de salida; tu as se lo lleva el rival con su baza. Es el error de principiante más caro.</p></details>
+    <details><summary>¿Quién roba primero tras cada baza?</summary>
+      <p>Quien ha ganado la baza; después, los demás por orden. Y quien gana la baza es quien sale a
+        la siguiente.</p></details>
+    <details><summary>¿Quién se queda la carta de triunfo que está boca arriba?</summary>
+      <p>Quien pierde la última baza en la que todavía se roba: el ganador se lleva la última carta
+        del mazo y el perdedor, la que pintaba. Si la que pinta es un as, perder esa baza tiene premio.</p></details>
+    <details><summary>¿Cuándo puedo cambiar el siete de triunfo?</summary>
+      <p>Cuando la carta que pinta es as, tres o figura, tras haber ganado al menos una baza y antes
+        de robar. Si la que pinta es baja (4 a 7), el cambio se hace con el dos de triunfo.</p></details>
+    <details><summary>¿Y si empatamos 60 a 60?</summary>
+      <p>La mano queda en empate y nadie se la apunta. Algunas casas la repiten o dan la mano al que
+        ganó la última baza; acordadlo antes.</p></details>
+  </section>
+
+  <section class="block" id="brisca-quiz">
+    <h3><span class="num">8</span>Practica: ¿qué harías tú?</h3>
+    <div class="quiz-q">
+      <p class="q">Triunfo: copas. El rival sale del 3 de oros. Tu mano: 2 de copas, rey de espadas,
+        6 de bastos. ¿Qué echas?</p>
+      <div class="quiz-opts">
+        <button>El rey de espadas</button><button data-ok="1">El 2 de copas</button><button>El 6 de bastos</button>
+      </div>
+      <p class="feedback" aria-live="polite"></p>
+      <p class="why" hidden>El 2 de triunfo caza el tres y te llevas 10 puntos gastando tu triunfo más
+        bajo. El rey de espadas no ganaría la baza y encima regalaría 4 puntos.</p>
+    </div>
+    <div class="quiz-q">
+      <p class="q">Triunfo: espadas. Tu compañero va ganando la baza con el as de copas y eres el último
+        en hablar. Tu mano: 3 de bastos, 5 de oros. ¿Qué echas?</p>
+      <div class="quiz-opts">
+        <button>El 5 de oros</button><button data-ok="1">El 3 de bastos</button>
+      </div>
+      <p class="feedback" aria-live="polite"></p>
+      <p class="why" hidden>«Cargas» a tu compañero: la baza ya es vuestra, así que metes los 10 puntos
+        del tres en vuestro montón en vez de guardarlos con riesgo de perderlos luego.</p>
+    </div>
+    <div class="quiz-q">
+      <p class="q">Pinta el rey de bastos y tienes el 7 de bastos, pero aún no has ganado ninguna baza.
+        ¿Puedes cambiarlo ya?</p>
+      <div class="quiz-opts">
+        <button>Sí, en cuanto quieras</button><button data-ok="1">No, primero gana una baza</button>
+      </div>
+      <p class="feedback" aria-live="polite"></p>
+      <p class="why" hidden>El cambio exige haber ganado al menos una baza. En cuanto ganes la primera,
+        cambia el 7 por el rey antes de robar.</p>
+    </div>
+  </section>
+</article>
+
+<!-- ============================ MUS ============================ -->
+<article class="screen" id="screen-mus" role="tabpanel" aria-labelledby="tab-mus">
+  <div class="screen-head">
+    <h2>El Mus</h2>
+    <p class="lede">El juego de envite por excelencia: aquí no se juegan bazas. Cada uno tiene 4 cartas
+      y en cada mano se apuesta en cuatro apartados —<b>grande, chica, pares y juego</b>— sobre quién
+      tiene la mejor mano. Gana quien mejor lee, mejor apuesta… y mejor farolea.</p>
+  </div>
+  <div class="facts">
+    <div class="fact"><b>4 jugadores</b><span>2 parejas, compañero enfrente</span></div>
+    <div class="fact"><b>4 cartas</b><span>con descarte si hay mus</span></div>
+    <div class="fact"><b>4 lances</b><span>grande · chica · pares · juego</span></div>
+    <div class="fact"><b>40 tantos</b><span>para ganar un juego</span></div>
+  </div>
+  <div class="toc">
+    <a href="#mus-cartas">Las cartas a 8 reyes</a><a href="#mus-descarte">Mus y descarte</a>
+    <a href="#mus-lances">Los cuatro lances</a><a href="#mus-envites">Envites</a>
+    <a href="#mus-ejemplo">Una mano completa</a><a href="#mus-puntos">Tanteo</a>
+    <a href="#mus-dudas">Dudas frecuentes</a><a href="#mus-quiz">Practica</a>
+  </div>
+
+  <section class="block" id="mus-cartas">
+    <h3><span class="num">1</span>Las cartas: se juega «a 8 reyes»</h3>
+    <p>Baraja española de 40 cartas, pero con una transformación clave: <b>cada tres cuenta como un
+      rey y cada dos cuenta como un as</b>. Así hay ocho reyes y ocho ases en la baraja, y las manos
+      buenas aparecen mucho más a menudo. Los <b>palos no importan</b> en el mus: un rey de oros y un
+      rey de copas son exactamente iguales.</p>
+    <table class="data">
+      <tr><th>Para grande y chica (de mayor a menor)</th><th>Para sumar el juego</th></tr>
+      <tr><td><b>Rey y tres</b></td><td>10</td></tr>
+      <tr><td><b>Caballo</b></td><td>10</td></tr>
+      <tr><td><b>Sota</b></td><td>10</td></tr>
+      <tr><td>7, 6, 5, 4</td><td>Lo que marcan</td></tr>
+      <tr><td><b>As y dos</b></td><td>1</td></tr>
+    </table>
+    <p>La partida se gana llegando a <b>40 tantos</b> (también llamados piedras; cinco piedras son un
+      «amarraco»). Cada juego ganado es una <b>vaca</b>, y la partida suele ser al mejor de tres juegos.
+      Existe también la modalidad «a 4 reyes», donde treses y doses valen lo que marcan; aquí
+      explicamos la de 8 reyes, la más extendida.</p>
+    <div class="callout"><strong>La mano.</strong> Quien reparte da 4 cartas a cada uno, de una en una
+      hacia la derecha. El jugador de su derecha es <b>«la mano»</b>: habla primero en todo y
+      <b>gana los empates</b> (si empatan dos jugadores que no son mano, gana el que esté más cerca
+      de la mano en el orden de habla). Ser mano es una ventaja real: con las mismas cartas, ganas tú.</div>
+  </section>
+
+  <section class="block" id="mus-descarte">
+    <h3><span class="num">2</span>Mus o no hay mus: el descarte</h3>
+    <p>Antes de apostar, cada jugador, empezando por la mano, dice si quiere cambiar cartas:</p>
+    <ul>
+      <li><b>«Mus»</b> = quiero descartarme. <b>«No hay mus»</b> (o «corto») = me quedo con lo que tengo
+        y se empieza a jugar.</li>
+      <li>El mus exige <b>unanimidad</b>: si uno solo dice «no hay mus», no hay descarte para nadie.
+        Por eso cortar el mus ya da información: quien corta suele llevar algo bueno.</li>
+      <li>Si los cuatro dicen «mus», cada uno se descarta de <b>1 a 4 cartas</b> (nunca cero) y recibe
+        otras tantas del mazo. Después se vuelve a preguntar, y así hasta que alguien corte.
+        Si el mazo se agota, se barajan los descartes.</li>
+    </ul>
+    <p>¿Qué guardar? Depende de a qué juegues: reyes para la grande y el juego, ases para la chica,
+      parejas para los pares. Una mano típica que se queda sin mus: dos reyes y un as, por ejemplo,
+      porque compite en grande, chica y pares a la vez.</p>
+  </section>
+
+  <section class="block" id="mus-lances">
+    <h3><span class="num">3</span>Los cuatro lances, siempre en este orden</h3>
+    <p>Con las mismas 4 cartas se juegan cuatro apuestas seguidas. En cada lance puede ganar una
+      pareja distinta. Las cartas <b>no se enseñan</b> hasta el final de la mano (salvo órdago querido).</p>
+
+    <h4>1 · Grande — las cartas más altas</h4>
+    <p>Se ordena cada mano de mayor a menor y se compara carta a carta: primero la más alta; si
+      empatan, la segunda; y así hasta la cuarta. Mandan los reyes (recuerda: los treses son reyes).</p>
+    <div class="example">
+      <h4>Ejemplo · ¿Quién tiene mejor grande?</h4>
+      <div class="trick">
+        <div class="player"><div class="who">Ana</div><div class="hand">
+          <div class="playing-card oros"><span class="rank">12</span><span class="pip">●</span><span class="suit">Oros</span></div>
+          <div class="playing-card copas"><span class="rank">3</span><span class="pip">♥</span><span class="suit">Copas = rey</span></div>
+          <div class="playing-card espadas"><span class="rank">4</span><span class="pip">⚔</span><span class="suit">Espadas</span></div>
+          <div class="playing-card bastos"><span class="rank">1</span><span class="pip">♣</span><span class="suit">Bastos</span></div></div></div>
+        <div class="player"><div class="who">Bea</div><div class="hand">
+          <div class="playing-card bastos"><span class="rank">12</span><span class="pip">♣</span><span class="suit">Bastos</span></div>
+          <div class="playing-card oros"><span class="rank">11</span><span class="pip">●</span><span class="suit">Oros</span></div>
+          <div class="playing-card copas"><span class="rank">11</span><span class="pip">♥</span><span class="suit">Copas</span></div>
+          <div class="playing-card espadas"><span class="rank">10</span><span class="pip">⚔</span><span class="suit">Espadas</span></div></div></div>
+      </div>
+      <p>Ambas tienen un rey como carta más alta. En la segunda carta, Ana tiene otro rey (su tres) y
+        Bea un caballo: <span class="verdict">la grande es de Ana</span>, aunque el resto de su mano sea flojo.</p>
+    </div>
+
+    <h4>2 · Chica — las cartas más bajas</h4>
+    <p>Al revés: se ordena de menor a mayor y se compara empezando por la más baja. Mandan los ases
+      (los doses son ases). La mejor chica posible son cuatro ases.</p>
+    <div class="example">
+      <h4>Ejemplo · ¿Quién tiene mejor chica?</h4>
+      <p>Ana: as, 7, caballo, rey → su chica empieza por as, 7…<br>
+         Bea: dos (=as), 4, 5, 6 → su chica empieza por as, 4…</p>
+      <p>Empatan en el primer as; en la segunda carta más baja, el 4 de Bea es menor que el 7 de Ana:
+        <span class="verdict">la chica es de Bea</span>. Fíjate en que para la chica no importa tener
+        cartas altas al final: lo que manda es lo baja que sea tu segunda, tercera y cuarta carta.</p>
+    </div>
+
+    <h4>3 · Pares — cartas iguales</h4>
+    <p>Antes de apostar, cada jugador declara por orden si tiene pares: <b>«tengo»</b> o
+      <b>«no tengo»</b>. En esta declaración <b>no se puede mentir</b>. Hay tres jugadas:</p>
+    <table class="data">
+      <tr><th>Jugada</th><th>Qué es</th><th>Ejemplo</th><th>Tantos</th></tr>
+      <tr><td><b>Par</b> (pareja)</td><td>Dos cartas del mismo valor</td><td>Rey, tres (=rey), 5, as</td><td>1</td></tr>
+      <tr><td><b>Medias</b></td><td>Tres cartas iguales</td><td>Caballo, caballo, caballo, 4</td><td>2</td></tr>
+      <tr><td><b>Duples</b></td><td>Dos parejas (o cuatro iguales)</td><td>Rey, rey, as, as</td><td>3</td></tr>
+    </table>
+    <ul>
+      <li>Cualquier <b>duples gana a cualquier medias</b>, y cualquier medias a cualquier par,
+        sean del valor que sean: unas medias de cuatros ganan a una pareja de reyes.</li>
+      <li>Entre jugadas del mismo tipo gana la de <b>cartas más altas</b>: pareja de reyes gana a
+        pareja de caballos; en duples manda primero la pareja alta y luego la baja.</li>
+      <li>Las cartas sueltas <b>no desempatan</b>: pareja de reyes con un 7 y un as empata con pareja
+        de reyes con dos ases; el empate lo resuelve la mano.</li>
+      <li>Solo se apuesta si <b>al menos un jugador de cada pareja</b> tiene pares. Si solo los tiene
+        una pareja, no hay envite: esa pareja cobra sus tantos al final sin discusión.</li>
+    </ul>
+
+    <h4>4 · Juego (o punto) — sumar 31 o más</h4>
+    <p>Se suman los valores de las 4 cartas (figuras y treses valen 10; ases y doses, 1; el resto,
+      su número). Quien suma <b>31 o más</b> tiene «juego» y lo declara sin mentir: «tengo» o «no tengo».</p>
+    <div class="callout"><strong>El orden del juego no es el numérico:</strong>
+      <b>31</b> (la mejor, «la una»), luego <b>32</b>, después <b>40</b>, y a continuación
+      <b>37, 36, 35, 34 y 33</b> (la peor). La 31 vale 3 tantos y cualquier otro juego, 2.</div>
+    <ul>
+      <li>Como en pares, solo se apuesta si ambas parejas tienen juego; si solo lo tiene una, cobra
+        al final sin envite.</li>
+      <li>Si <b>nadie</b> tiene juego, el cuarto lance es el <b>punto</b>: gana quien más se acerque
+        a 30 (30 es lo mejor, luego 29, 28…). El punto vale 1 tanto y en él sí puede apostar todo el mundo.</li>
+    </ul>
+    <div class="example">
+      <h4>Ejemplo · ¿Qué juego es mejor?</h4>
+      <p>Ana: rey, caballo, sota, as = 10+10+10+1 = <b>31</b>.<br>
+         Bea: rey, tres, caballo, caballo = 10+10+10+10 = <b>40</b>.<br>
+         Carlos: rey, rey, 7, as = 10+10+7+1 = <b>28</b> → no tiene juego, tiene punto de 28.</p>
+      <p><span class="verdict">Gana Ana con la 31</span>, aunque Bea sume más. Y ojo: la mano de Bea,
+        con cuatro cartas que valen 10, es además duples de reyes y una grande temible.</p>
+    </div>
+  </section>
+
+  <section class="block" id="mus-envites">
+    <h3><span class="num">4</span>Envites: paso, envido, quiero, no quiero y órdago</h3>
+    <p>En cada lance, empezando por la mano y hacia la derecha, cada jugador puede:</p>
+    <table class="data">
+      <tr><th>Palabra</th><th>Qué significa</th></tr>
+      <tr><td><b>«Paso»</b></td><td>No apuesto (de momento). Si todos pasan, el lance se cobra al final por su valor básico: 1 tanto en grande, chica y punto; los tantos de la jugada en pares y juego.</td></tr>
+      <tr><td><b>«Envido»</b></td><td>Apuesto 2 tantos. También puedes envidar más: «envido cinco», «envido diez»…</td></tr>
+      <tr><td><b>«Quiero»</b></td><td>Acepto la apuesta. Lo apostado se lo llevará al final quien tenga mejores cartas en ese lance.</td></tr>
+      <tr><td><b>«No quiero»</b></td><td>Rechazo. El lance se cierra y quien envidó cobra en el acto el <b>deje</b>: 1 tanto si era el primer envite, o lo que ya estaba apostado antes de la última subida. Y gana el lance aunque sus cartas fueran peores.</td></tr>
+      <tr><td><b>Subir</b></td><td>«Quiero y dos más» / «envido diez»: aceptas lo anterior y aumentas la apuesta. Entonces decide la otra pareja.</td></tr>
+      <tr><td><b>«Órdago»</b></td><td>Apuestas el juego entero a ese lance. Solo se contesta «quiero» o «no quiero». Si se quiere, se enseñan las cartas y quien gane ese lance gana el juego, sin contar lo demás.</td></tr>
+    </table>
+    <ul>
+      <li>Al envite responde <b>la pareja</b>: basta que uno de los dos diga «quiero» para aceptar.
+        Haber pasado antes no te impide querer o subir después.</li>
+      <li>En grande y chica puede envidar <b>cualquiera</b>, lleve lo que lleve: ahí vive el farol.
+        En pares y juego solo hablan quienes <b>tienen</b> la jugada.</li>
+      <li>En cuanto un envite se quiere o no se quiere, el lance se cierra y se pasa al siguiente.
+        Si se quiso, el dinero espera al recuento final.</li>
+    </ul>
+    <div class="say">
+      <p><b>Ana:</b> «Envido» (2 tantos a la grande).</p>
+      <p><b>Bea:</b> «No quiero» → la pareja de Ana se apunta <b>1 tanto</b> en el acto (el deje) y se pasa a la chica.</p>
+      <p><b>En cambio, si Bea dijera «quiero y tres más»</b> (5 en total) y Ana no quisiera, Bea cobraría
+        el deje de <b>2 tantos</b>: lo que había apostado antes de su subida.</p>
+    </div>
+    <div class="callout tip"><strong>Las señas.</strong> Avisar a tu compañero de lo que llevas con
+      gestos acordados (morderse el labio con dos reyes, guiñar con la 31…) es parte tradicional del mus
+      y se acepta en la mayoría de mesas, siempre que las señas sean las clásicas y todos las conozcan.
+      Lo que nunca se puede es mentir al declarar pares o juego.</div>
+  </section>
+
+  <section class="block" id="mus-ejemplo">
+    <h3><span class="num">5</span>Una mano completa, lance a lance</h3>
+    <p>Ana es mano y juega con Carlos (enfrente); Bea y Dani son la pareja rival. El orden de habla es
+      Ana → Bea → Carlos → Dani. Tras el mus, nadie corta y quedan estas cartas:</p>
+    <div class="trick">
+      <div class="player"><div class="who">Ana (mano)</div><div class="hand">
+        <div class="playing-card oros"><span class="rank">12</span><span class="pip">●</span><span class="suit">Oros</span></div>
+        <div class="playing-card copas"><span class="rank">3</span><span class="pip">♥</span><span class="suit">Copas = rey</span></div>
+        <div class="playing-card bastos"><span class="rank">7</span><span class="pip">♣</span><span class="suit">Bastos</span></div>
+        <div class="playing-card espadas"><span class="rank">1</span><span class="pip">⚔</span><span class="suit">Espadas</span></div></div></div>
+      <div class="player"><div class="who">Bea (rival)</div><div class="hand">
+        <div class="playing-card oros"><span class="rank">11</span><span class="pip">●</span><span class="suit">Oros</span></div>
+        <div class="playing-card copas"><span class="rank">10</span><span class="pip">♥</span><span class="suit">Copas</span></div>
+        <div class="playing-card espadas"><span class="rank">7</span><span class="pip">⚔</span><span class="suit">Espadas</span></div>
+        <div class="playing-card bastos"><span class="rank">6</span><span class="pip">♣</span><span class="suit">Bastos</span></div></div></div>
+      <div class="player"><div class="who">Carlos (pareja de Ana)</div><div class="hand">
+        <div class="playing-card bastos"><span class="rank">12</span><span class="pip">♣</span><span class="suit">Bastos</span></div>
+        <div class="playing-card copas"><span class="rank">11</span><span class="pip">♥</span><span class="suit">Copas</span></div>
+        <div class="playing-card oros"><span class="rank">4</span><span class="pip">●</span><span class="suit">Oros</span></div>
+        <div class="playing-card espadas"><span class="rank">4</span><span class="pip">⚔</span><span class="suit">Espadas</span></div></div></div>
+      <div class="player"><div class="who">Dani (rival)</div><div class="hand">
+        <div class="playing-card espadas"><span class="rank">3</span><span class="pip">⚔</span><span class="suit">Espadas = rey</span></div>
+        <div class="playing-card bastos"><span class="rank">5</span><span class="pip">♣</span><span class="suit">Bastos</span></div>
+        <div class="playing-card oros"><span class="rank">5</span><span class="pip">●</span><span class="suit">Oros</span></div>
+        <div class="playing-card copas"><span class="rank">2</span><span class="pip">♥</span><span class="suit">Copas = as</span></div></div></div>
+    </div>
+    <ol class="steps">
+      <li><b>Grande.</b> Ana tiene dos reyes: envida 2. Bea y Dani, con un solo rey entre los dos,
+        dicen «no quiero». <b>Ana y Carlos cobran 1 tanto</b> (el deje) en el acto.</li>
+      <li><b>Chica.</b> Dani tiene as, 5, 5… y Ana as, 7… La chica de Dani es mejor, pero nadie se
+        fía y todos pasan. Queda en paso: valdrá 1 tanto al final para Bea y Dani.</li>
+      <li><b>Pares.</b> Declaran: Ana «tengo» (pareja de reyes), Bea «no tengo», Carlos «tengo»
+        (pareja de cuatros), Dani «tengo» (pareja de cincos). Como ambas parejas tienen pares, hay
+        apuesta: Dani envida 2 y Ana quiere. Al final, la mejor pareja es la de reyes de Ana.</li>
+      <li><b>Juego.</b> Sumas: Ana 28, Bea 33, Carlos 28, Dani 21. Solo Bea tiene juego, así que no
+        hay envite: Bea y Dani cobrarán los 2 tantos de su juego al final.</li>
+    </ol>
+    <h4>Recuento (en orden de lances)</h4>
+    <table class="data">
+      <tr><th>Lance</th><th>Ana y Carlos</th><th>Bea y Dani</th><th>Por qué</th></tr>
+      <tr><td>Grande</td><td>1</td><td>—</td><td>Envite no querido: el deje</td></tr>
+      <tr><td>Chica</td><td>—</td><td>1</td><td>En paso; la chica de Dani (as, 5) gana a la de Ana (as, 7)</td></tr>
+      <tr><td>Pares</td><td>4</td><td>—</td><td>2 del envite querido + 1 del par de Ana + 1 del par de Carlos</td></tr>
+      <tr><td>Juego</td><td>—</td><td>2</td><td>Solo Bea tenía juego (33), sin envite</td></tr>
+      <tr><td><b>Total de la mano</b></td><td><b>5</b></td><td><b>3</b></td><td></td></tr>
+    </table>
+    <p>Fíjate en los pares: al ganar el lance, la pareja cobra lo apostado <b>más los tantos de los
+      pares de sus dos jugadores</b>. Lo mismo ocurre en el juego: si ambos compañeros tienen juego y
+      ganan el lance, suman los tantos de los dos (la 31 vale 3; otro juego, 2).</p>
+  </section>
+
+  <section class="block" id="mus-puntos">
+    <h3><span class="num">6</span>Tanteo y final del juego</h3>
+    <ul>
+      <li>Al acabar los cuatro lances se enseñan las cartas y se cuenta <b>en orden</b>: grande,
+        chica, pares y juego. Los dejes de envites no queridos ya se cobraron en su momento.</li>
+      <li>En pares y juego, la pareja que gana el lance suma lo apostado (si lo hubo) más los tantos
+        de la jugada de <b>ambos</b> compañeros. Si el lance quedó en paso, solo los tantos de la jugada.</li>
+      <li>La primera pareja que llega a <b>40 tantos</b> gana el juego en ese mismo instante, aunque
+        sea a mitad del recuento: por eso el orden de contar importa. Un órdago querido también
+        decide el juego de golpe.</li>
+      <li>Los tantos se llevan con piedras, garbanzos o cartas de la propia baraja: cada jugador de la
+        pareja guarda las unidades y los amarracos (grupos de cinco).</li>
+    </ul>
+    <div class="callout"><strong>Resumen de valores:</strong> grande, chica y punto en paso = 1 tanto ·
+      par = 1, medias = 2, duples = 3 · la 31 = 3, otro juego = 2 · envite no querido = el deje
+      (1 si es el primero) · órdago querido = el juego entero.</div>
+  </section>
+
+  <section class="block" id="mus-dudas">
+    <h3><span class="num">7</span>Dudas frecuentes</h3>
+    <details><summary>¿Importa el palo de las cartas?</summary>
+      <p>No, en absoluto. Solo importa el valor: rey y tres son lo mismo, as y dos son lo mismo, y un
+        rey de oros empata con un rey de bastos (desempata la posición respecto a la mano).</p></details>
+    <details><summary>¿Puedo envidar a la grande sin tener nada?</summary>
+      <p>Sí: eso es un farol, y es legal en grande y chica. Si no te quieren, cobras el deje aunque tu
+        mano sea malísima. En pares y juego, en cambio, solo puedes hablar si de verdad tienes la jugada.</p></details>
+    <details><summary>Mi compañero ha pasado. ¿Puedo querer yo el envite rival?</summary>
+      <p>Sí. Responde la pareja: basta que uno diga «quiero». Haber pasado solo significa que no
+        quisiste abrir la apuesta en tu turno.</p></details>
+    <details><summary>Solo nuestra pareja tiene pares. ¿Podemos envidar?</summary>
+      <p>No hay apuesta posible: si la otra pareja no tiene pares, no tiene con qué responder. Cobráis
+        vuestros tantos de pares al final, sin envite. Lo mismo con el juego.</p></details>
+    <details><summary>¿Qué pasa si echo un órdago y no lo quieren?</summary>
+      <p>Cobras el deje como en cualquier envite: 1 tanto si era la primera apuesta del lance, o lo
+        que hubiera apostado antes. El órdago solo decide el juego si lo quieren.</p></details>
+    <details><summary>Tengo 40 de juego. ¿Es lo mejor?</summary>
+      <p>No: el orden es 31, 32, 40, 37, 36, 35, 34, 33. La 40 es la tercera mejor. Y la 33, la peor,
+        a veces conviene no defenderla con mucho dinero.</p></details>
+    <details><summary>¿Quién gana si empatamos en un lance?</summary>
+      <p>La mano, o el jugador más cercano a la mano en el orden de habla. Por eso ser mano es una
+        ventaja y las parejas se alternan en ese papel mano a mano.</p></details>
+  </section>
+
+  <section class="block" id="mus-quiz">
+    <h3><span class="num">8</span>Practica: ¿qué harías tú?</h3>
+    <div class="quiz-q">
+      <p class="q">Tu mano: rey, tres, as, dos. ¿Qué tienes?</p>
+      <div class="quiz-opts">
+        <button>Duples y juego de 31</button>
+        <button data-ok="1">Duples de reyes y ases, sin juego (sumas 22)</button>
+        <button>Solo una pareja de reyes</button>
+      </div>
+      <p class="feedback" aria-live="polite"></p>
+      <p class="why" hidden>A 8 reyes, el tres es rey y el dos es as: tienes duples (rey-rey y as-as),
+        una grande y una chica decentes, pero sumas 10+10+1+1 = 22, así que no tienes juego.</p>
+    </div>
+    <div class="quiz-q">
+      <p class="q">A la chica, el rival envida 2 y tu pareja dice «no quiero». ¿Qué cobra el rival?</p>
+      <div class="quiz-opts">
+        <button>2 tantos</button><button data-ok="1">1 tanto, en el acto</button><button>Nada hasta el final</button>
+      </div>
+      <p class="feedback" aria-live="polite"></p>
+      <p class="why" hidden>El deje: al rechazar el primer envite, quien envidó se apunta 1 tanto
+        inmediatamente y el lance se cierra.</p>
+    </div>
+    <div class="quiz-q">
+      <p class="q">En pares, tú tienes medias de cuatros y el rival, pareja de reyes. ¿Quién gana el lance?</p>
+      <div class="quiz-opts">
+        <button>El rival: los reyes mandan</button><button data-ok="1">Tú: las medias ganan a cualquier par</button>
+      </div>
+      <p class="feedback" aria-live="polite"></p>
+      <p class="why" hidden>Primero manda el tipo de jugada (duples &gt; medias &gt; par) y solo entre
+        jugadas iguales manda el valor de las cartas.</p>
+    </div>
+  </section>
+</article>
+
+</main>
+<footer>Reglas clásicas de mesa: en cada casa hay variantes, así que acordad antes de repartir
+  el número de manos, las señas y los desempates. ¡A jugar!</footer>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  function show(name,push){
+    tabs.forEach(function(t){t.setAttribute('aria-selected', t.dataset.screen===name ? 'true':'false');});
+    document.querySelectorAll('.screen').forEach(function(s){
+      s.classList.toggle('active', s.id==='screen-'+name);
+    });
+    if(push && history.replaceState) history.replaceState(null,'','#'+name);
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){ show(t.dataset.screen,true); window.scrollTo({top:0,behavior:'smooth'}); });
+  });
+  var initial=(location.hash||'').replace('#','');
+  if(['tute','brisca','mus'].indexOf(initial)>=0) show(initial,false);
+  else if(initial){
+    var el=document.getElementById(initial);
+    if(el){ var scr=el.closest('.screen'); if(scr) show(scr.id.replace('screen-',''),false); }
+  }
+  // Quiz
+  document.querySelectorAll('.quiz-q').forEach(function(q){
+    var feedback=q.querySelector('.feedback'), why=q.querySelector('.why');
+    q.querySelectorAll('.quiz-opts button').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        q.querySelectorAll('.quiz-opts button').forEach(function(b){b.classList.remove('right','wrong');});
+        if(btn.hasAttribute('data-ok')){
+          btn.classList.add('right'); feedback.textContent='Correcto.';
+        }else{
+          btn.classList.add('wrong');
+          var ok=q.querySelector('[data-ok]'); if(ok) ok.classList.add('right');
+          feedback.textContent='No exactamente: la respuesta buena está marcada en verde.';
+        }
+        if(why) why.hidden=false;
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
