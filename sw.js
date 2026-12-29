@@ -1,4 +1,4 @@
-const VERSION = '1.9.0';
+const VERSION = '1.10.0';
 const CACHE = 'cartas-v' + VERSION;
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './img/icon-192.png', './img/icon-512.png', './img/icon-maskable-512.png', './img/icon-180.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting())); });
