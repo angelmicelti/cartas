@@ -141,7 +141,7 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:10px 16px 0}
   .playing-card{width:64px;min-height:92px}
   .trick{grid-template-columns:1fr 1fr}
 }
-</style>
+.home-grid{grid-template-columns:1fr!important}.home-grid .tab{padding:20px;font-size:1.25rem;text-align:left}.back{margin:0 0 14px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}</style>
 </head>
 <body>
 
@@ -164,15 +164,14 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:10px 16px 0}
   </table>
 </div>
 
-<nav class="tabs" aria-label="Elige un juego">
-  <div class="row" role="tablist">
-    <button class="tab" role="tab" id="tab-tute" aria-controls="screen-tute" aria-selected="true" data-screen="tute">Tute<small>bazas y cantes</small></button>
-    <button class="tab" role="tab" id="tab-brisca" aria-controls="screen-brisca" aria-selected="false" data-screen="brisca">Brisca<small>la más sencilla</small></button>
-    <button class="tab" role="tab" id="tab-mus" aria-controls="screen-mus" aria-selected="false" data-screen="mus">Mus<small>envites y faroles</small></button>
-    <button class="tab" role="tab" id="tab-poquer" aria-controls="screen-poquer" aria-selected="false" data-screen="poquer">Póquer<small>Texas Hold'em</small></button>
-    <button class="tab" role="tab" id="tab-hijoputa" aria-controls="screen-hijoputa" aria-selected="false" data-screen="hijoputa">Hijoputa<small>cartas especiales</small></button>
-  </div>
-</nav>
+<nav class="tabs home-grid" id="home" aria-label="Juegos">
+    <button class="tab" data-screen="tute">Tute<small>bazas y cantos</small></button>
+    <button class="tab" data-screen="brisca">Brisca<small>triunfo y arrastre</small></button>
+    <button class="tab" data-screen="mus">Mus<small>grande, chica, pares y juego</small></button>
+    <button class="tab" data-screen="poquer">Póquer<small>Texas Hold'em</small></button>
+    <button class="tab" data-screen="hijoputa">Hijoputa<small>cartas especiales</small></button>
+  </nav>
+  <button id="back-home" class="back" hidden>← Volver a los juegos</button>
 
 <main class="wrap">
 
