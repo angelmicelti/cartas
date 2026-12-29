@@ -147,7 +147,7 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:10px 16px 0}
 
 <header class="hero">
   <div class="suits" aria-hidden="true">● ♥ ⚔ ♣</div>
-  <h1>Tute, Brisca, Mus, Póquer e Hijoputa</h1>
+  <h1>Tute, Brisca, Mus, Póquer e Hijoputa <span id="version-chip" style="display:inline-block;vertical-align:middle;font-family:Archivo,sans-serif;font-size:.85rem;font-weight:700;background:var(--gold);color:#22271f;border-radius:999px;padding:2px 10px">v…</span></h1>
   <p>Tres grandes juegos de la baraja española y el póquer de la baraja francesa, explicados desde cero: reglas completas,
      ejemplos jugada a jugada y respuesta a las dudas que surgen en la primera partida.</p>
 </header>
@@ -1065,7 +1065,16 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:10px 16px 0}
 </script>
 <script>
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js', {scope: '/cartas/'}));
+  window.addEventListener('load', async () => {
+    const reg = await navigator.serviceWorker.register('sw.js', {scope: '/cartas/'});
+    const sw = reg.active || reg.waiting || reg.installing || navigator.serviceWorker.controller;
+    const chip = document.getElementById('version-chip');
+    if (sw && chip) {
+      const ch = new MessageChannel();
+      ch.port1.onmessage = e => { if (e.data && e.data.version) chip.textContent = 'v' + e.data.version; };
+      sw.postMessage({type: 'GET_VERSION'}, [ch.port2]);
+    }
+  });
 }
 </script>
 </body>
