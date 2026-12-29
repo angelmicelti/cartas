@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Cartas">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="img/icon-180.png">
-<title>Aprende Tute, Brisca, Mus y Póquer</title>
+<title>Aprende Tute, Brisca, Mus, Póquer e Hijoputa</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;700;800&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -56,7 +56,7 @@ button{font:inherit;cursor:pointer;min-height:44px}
 
 /* Pestañas = tres pantallas */
 .tabs{position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 10px}
-.tabs .row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:1060px;margin:0 auto;padding:0 16px}
+.tabs .row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;max-width:1060px;margin:0 auto;padding:0 16px}
 .tab{border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:16px;
   padding:12px 8px;font-family:Spectral,serif;font-weight:800;font-size:clamp(1.05rem,4vw,1.5rem);transition:transform .15s,background .15s}
 .tab small{display:block;font-family:Archivo,sans-serif;font-weight:600;font-size:.78rem;color:var(--muted);margin-top:2px}
@@ -147,20 +147,20 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:10px 16px 0}
 
 <header class="hero">
   <div class="suits" aria-hidden="true">● ♥ ⚔ ♣</div>
-  <h1>Tute, Brisca, Mus y Póquer</h1>
+  <h1>Tute, Brisca, Mus, Póquer e Hijoputa</h1>
   <p>Tres grandes juegos de la baraja española y el póquer de la baraja francesa, explicados desde cero: reglas completas,
      ejemplos jugada a jugada y respuesta a las dudas que surgen en la primera partida.</p>
 </header>
 
 <div class="compare">
   <table>
-    <tr><th></th><th>Tute</th><th>Brisca</th><th>Mus</th><th>Póquer</th></tr>
+    <tr><th></th><th>Tute</th><th>Brisca</th><th>Mus</th><th>Póquer</th><th>Hijoputa</th></tr>
     <tr><td><b>La idea</b></td><td>Ganar bazas y cantar parejas de rey y caballo</td>
-        <td>Ganar bazas con total libertad</td><td>Apostar sobre quién tiene la mejor mano</td><td>Formar la mejor jugada de cinco cartas</td></tr>
-    <tr><td><b>Jugadores</b></td><td>4, por parejas</td><td>2 o 4 por parejas</td><td>4, por parejas</td><td>2 a 10, cada uno por su cuenta</td></tr>
-    <tr><td><b>Cartas en mano</b></td><td>10, sin robar</td><td>3, robando tras cada baza</td><td>4, con descarte previo</td><td>2 propias + 5 comunes (Texas Hold'em)</td></tr>
-    <tr><td><b>¿Hay que seguir el palo?</b></td><td>Sí, y montar si puedes</td><td>No, nunca</td><td>No hay bazas</td><td>No hay bazas</td></tr>
-    <tr><td><b>Meta</b></td><td>Más tantos que el rival</td><td>61 de 120 puntos</td><td>40 tantos</td><td>Ganar el bote de fichas</td></tr>
+        <td>Ganar bazas con total libertad</td><td>Apostar sobre quién tiene la mejor mano</td><td>Formar la mejor jugada de cinco cartas</td><td>Quedarse sin cartas</td></tr>
+    <tr><td><b>Jugadores</b></td><td>4, por parejas</td><td>2 o 4 por parejas</td><td>4, por parejas</td><td>2 a 10, cada uno por su cuenta</td><td>2 o más, cada uno por su cuenta</td></tr>
+    <tr><td><b>Cartas en mano</b></td><td>10, sin robar</td><td>3, robando tras cada baza</td><td>4, con descarte previo</td><td>2 propias + 5 comunes (Texas Hold'em)</td><td>Según la casa, robando del mazo</td></tr>
+    <tr><td><b>¿Hay que seguir el palo?</b></td><td>Sí, y montar si puedes</td><td>No, nunca</td><td>No hay bazas</td><td>No hay bazas</td><td>No hay bazas</td></tr>
+    <tr><td><b>Meta</b></td><td>Más tantos que el rival</td><td>61 de 120 puntos</td><td>40 tantos</td><td>Ganar el bote de fichas</td><td>Ser el primero en quedarse sin cartas</td></tr>
   </table>
 </div>
 
@@ -170,6 +170,7 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:10px 16px 0}
     <button class="tab" role="tab" id="tab-brisca" aria-controls="screen-brisca" aria-selected="false" data-screen="brisca">Brisca<small>la más sencilla</small></button>
     <button class="tab" role="tab" id="tab-mus" aria-controls="screen-mus" aria-selected="false" data-screen="mus">Mus<small>envites y faroles</small></button>
     <button class="tab" role="tab" id="tab-poquer" aria-controls="screen-poquer" aria-selected="false" data-screen="poquer">Póquer<small>Texas Hold'em</small></button>
+    <button class="tab" role="tab" id="tab-hijoputa" aria-controls="screen-hijoputa" aria-selected="false" data-screen="hijoputa">Hijoputa<small>cartas especiales</small></button>
   </div>
 </nav>
 
@@ -1002,6 +1003,24 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:10px 16px 0}
   <li>El farol funciona mejor contra pocos rivales y contando una historia creíble.</li></ul></section>
 </article>
 
+<article class="screen" id="screen-hijoputa" role="tabpanel" aria-labelledby="tab-hijoputa">
+  <div class="screen-head"><h2>El Hijoputa</h2>
+  <p class="lede">Juego andaluz de deshacerse de las cartas, emparentado con la familia de juegos tipo Uno o «cambio de sentido»: se juega sobre la carta anterior siguiendo palo o número, y las figuras modifican la partida. Como en cada casa hay variantes, acordad las reglas antes de repartir.</p></div>
+  <section class="block"><h3><span class="num">1</span>Objetivo y turno</h3>
+  <p>Gana quien primero se quede sin cartas. En tu turno, juega una carta del mismo palo o del mismo número que la que está sobre la mesa; si no puedes, roba del mazo según lo acordado.</p></section>
+  <section class="block"><h3><span class="num">2</span>Cartas especiales</h3>
+  <table class="data"><tr><th>Carta</th><th>Efecto</th></tr>
+  <tr><td><b>Sota</b></td><td>Comodín: puede jugarse sobre cualquier carta y quien la pone elige el palo que sigue.</td></tr>
+  <tr><td><b>Caballo</b></td><td>Salta al jugador siguiente, que pierde su turno.</td></tr>
+  <tr><td><b>Rey</b></td><td>Invierte el sentido del juego.</td></tr>
+  <tr><td><b>Uno</b></td><td>El jugador siguiente roba una carta.</td></tr>
+  <tr><td><b>Dos</b></td><td>El jugador siguiente roba dos cartas.</td></tr></table></section>
+  <section class="block"><h3><span class="num">3</span>Antes de empezar, acordad</h3>
+  <ul><li>Cuántas cartas se reparten y si se roba una o hasta poder jugar.</li>
+  <li>Si los efectos del uno y el dos se pueden encadenar o responder.</li>
+  <li>Si hay que avisar al quedarse con una sola carta y qué pasa si se olvida.</li></ul></section>
+</article>
+
 </main>
 <footer>Reglas clásicas de mesa: en cada casa hay variantes, así que acordad antes de repartir
   el número de manos, las señas y los desempates. ¡A jugar!</footer>
@@ -1020,7 +1039,7 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:10px 16px 0}
     t.addEventListener('click',function(){ show(t.dataset.screen,true); window.scrollTo({top:0,behavior:'smooth'}); });
   });
   var initial=(location.hash||'').replace('#','');
-  if(['tute','brisca','mus','poquer'].indexOf(initial)>=0) show(initial,false);
+  if(['tute','brisca','mus','poquer','hijoputa'].indexOf(initial)>=0) show(initial,false);
   else if(initial){
     var el=document.getElementById(initial);
     if(el){ var scr=el.closest('.screen'); if(scr) show(scr.id.replace('screen-',''),false); }
