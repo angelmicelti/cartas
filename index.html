@@ -177,7 +177,7 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:10px 16px 0}
 <main class="wrap">
 
 <!-- ============================ TUTE ============================ -->
-<article class="screen active" id="screen-tute" role="tabpanel" aria-labelledby="tab-tute">
+<article class="screen" id="screen-tute" role="tabpanel" aria-labelledby="tab-tute">
   <div class="screen-head">
     <h2>El Tute</h2>
     <p class="lede">Un juego de bazas por parejas donde no tiras lo que quieres: estás obligado a
@@ -1028,18 +1028,20 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:10px 16px 0}
 <script>
 (function(){
   var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  var home=document.getElementById('home'), back=document.getElementById('back-home');
   function show(name,push){
-    tabs.forEach(function(t){t.setAttribute('aria-selected', t.dataset.screen===name ? 'true':'false');});
     document.querySelectorAll('.screen').forEach(function(s){
-      s.classList.toggle('active', s.id==='screen-'+name);
+      s.classList.toggle('active', !!name && s.id==='screen-'+name);
     });
-    if(push && history.replaceState) history.replaceState(null,'','#'+name);
+    home.hidden=!!name; back.hidden=!name;
+    if(push && history.replaceState) history.replaceState(null,'',name?'#'+name:'#');
   }
+  back.addEventListener('click',function(){ show(null,true); window.scrollTo(0,0); });
   tabs.forEach(function(t){
     t.addEventListener('click',function(){ show(t.dataset.screen,true); window.scrollTo({top:0,behavior:'smooth'}); });
   });
   var initial=(location.hash||'').replace('#','');
-  if(['tute','brisca','mus','poquer','hijoputa'].indexOf(initial)>=0) show(initial,false);
+  if(['tute','brisca','mus','poquer','hijoputa','comparativa'].indexOf(initial)>=0) show(initial,false);
   else if(initial){
     var el=document.getElementById(initial);
     if(el){ var scr=el.closest('.screen'); if(scr) show(scr.id.replace('screen-',''),false); }
